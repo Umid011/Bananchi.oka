@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOOTBALL ZONE</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body {
+            background: #101820;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .contact {
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 25px;
+            background: #1d2935;
+            border-radius: 18px;
+        }
+
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin: 10px 0 20px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+        }
+
+        button {
+            background: #22c55e;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="contact">
+        <h1>⚽ FOOTBALL ZONE</h1>
+        <h2>Futbol haqida savolingiz bormi?</h2>
+        <p>Bizga savolingizni yuboring!</p>
+
+        <form id="footballForm">
+
+            <label for="ism">Ismingiz</label>
+            <input type="text" id="ism"
+                placeholder="Ismingizni yozing" required>
+
+            <label for="savol">Futbol haqidagi savolingiz</label>
+            <textarea id="savol"
+                placeholder="Savolingizni yozing..." required></textarea>
+
+            <button type="submit">Yuborish 🚀</button>
+
+        </form>
+    </section>
+
+</body>
+
+<script>
+    const form = document.getElementById("footballForm");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const ism = document.getElementById("ism").value;
+
+        Swal.fire({
+            title: "Rahmat, " + ism + "!",
+            text: "Futbol haqidagi fikringiz uchun rahmat!",
+            icon: "success",
+            confirmButtonText: "Ajoyib!"
+        });
+
+        form.reset();
+    });
+</script>
+</html>
